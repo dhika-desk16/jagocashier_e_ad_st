@@ -1,6 +1,10 @@
+
 import { AuthProvider } from '../features/auth/auth.context';
 import { useAuth } from '../features/auth/useAuth';
 
+import { TooltipProvider } from '@/components/ui/tooltip';
+
+import AppLayout from '../layouts/AppLayout';
 import LoginPage from '../pages/LoginPage';
 import DashboardPage from '../pages/DashboardPage';
 
@@ -15,13 +19,23 @@ function AppContent() {
         );
     }
 
-    return isAuthenticated ? <DashboardPage /> : <LoginPage />;
+    if (!isAuthenticated) {
+        return <LoginPage />;
+    }
+
+    return (
+        <AppLayout>
+            <DashboardPage />
+        </AppLayout>
+    );
 }
 
 export default function App() {
     return (
-        <AuthProvider>
-            <AppContent />
-        </AuthProvider>
+        <TooltipProvider>
+            <AuthProvider>
+                <AppContent />
+            </AuthProvider>
+        </TooltipProvider>
     );
 }
