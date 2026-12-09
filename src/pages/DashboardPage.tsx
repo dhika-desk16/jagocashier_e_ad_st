@@ -1,26 +1,45 @@
-import { Button } from '@/components/ui/button';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '../features/auth/useAuth';
 
 export default function DashboardPage() {
-    const { user, logout } = useAuth();
+    const { user } = useAuth();
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-slate-100 p-8">
-            <div className="mx-auto max-w-5xl rounded-xl bg-white p-8 shadow-sm">
-                <h1 className="text-2xl font-bold text-slate-900">
-                    Dashboard JagoCashier
-                </h1>
-
-                <p className="mt-3 text-slate-600">
+        <div className="space-y-6">
+            <section>
+                <h2 className="text-2xl font-bold tracking-tight">
                     Selamat datang, {user?.username}.
-                </p>
+                </h2>
 
-                <p className="mt-1 text-sm text-slate-500">
-                    Role: {user?.role?.name}
+                <p className="mt-1 text-sm text-muted-foreground">
+                    Berikut ringkasan aktivitas toko Anda.
                 </p>
+            </section>
 
-                <Button onClick={() => void logout()}>Logout</Button>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {[
+                    'Total Penjualan',
+                    'Total Transaksi',
+                    'Jumlah Produk',
+                    'Pelanggan',
+                ].map((title) => (
+                    <Card key={title}>
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-sm font-medium text-muted-foreground">
+                                {title}
+                            </CardTitle>
+                        </CardHeader>
+
+                        <CardContent>
+                            <p className="text-2xl font-bold">—</p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                Data belum tersedia
+                            </p>
+                        </CardContent>
+                    </Card>
+                ))}
             </div>
-        </main>
+        </div>
     );
 }
