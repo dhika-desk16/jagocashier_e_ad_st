@@ -1,19 +1,41 @@
+
 export interface ApiResponse<T> {
     success: boolean;
     message: string;
     data: T;
 }
 
+export type PermissionMap = Record<string, Record<string, boolean>>;
+
+export interface UserRole {
+    id: number;
+    name: string;
+    description?: string | null;
+    permissions: PermissionMap;
+}
+
+export interface UserStore {
+    id: number;
+    code: string;
+    name: string;
+    address?: string | null;
+    city?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    isActive: boolean;
+}
+
 export interface User {
     id: number;
     username: string;
-    role: {
-        id: number;
-        name: string;
-        permissions: string[];
-    };
-
-    [key: string]: unknown;
+    fullName: string;
+    email?: string | null;
+    phone?: string | null;
+    roleId: number;
+    storeId: number;
+    isActive: boolean;
+    role: UserRole;
+    store: UserStore;
 }
 
 export interface LoginCredentials {

@@ -82,7 +82,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
         await window.desktop.auth.saveSession(session);
 
-        setUser(response.user);
+        try {
+            const profile = await authService.getProfile();
+
+            const updatedSession: AuthSession = {
+                ...session,
+                user: profile,
+            };
+
+            await window.desktop.auth.saveSession(updatedSession);
+            setUser(profile);
+        } catch (error) {
+            await window.desktop.auth.clearSession();
+            setUser(null);
+            throw error;
+        }
     };
 
 

@@ -1,15 +1,11 @@
-
-import { AuthProvider } from '../features/auth/auth.context';
-import { useAuth } from '../features/auth/useAuth';
+import { AuthProvider } from '@/features/auth/auth.context';
+import { useAuth } from '@/features/auth/useAuth';
 
 import { TooltipProvider } from '@/components/ui/tooltip';
-
-import AppLayout from '../layouts/AppLayout';
-import LoginPage from '../pages/LoginPage';
-import DashboardPage from '../pages/DashboardPage';
+import AppRoutes from '@/app/routes';
 
 function AppContent() {
-    const { isAuthenticated, isLoading } = useAuth();
+    const { isLoading } = useAuth();
 
     if (isLoading) {
         return (
@@ -19,15 +15,7 @@ function AppContent() {
         );
     }
 
-    if (!isAuthenticated) {
-        return <LoginPage />;
-    }
-
-    return (
-        <AppLayout>
-            <DashboardPage />
-        </AppLayout>
-    );
+    return <AppRoutes />;
 }
 
 export default function App() {

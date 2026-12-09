@@ -1,4 +1,3 @@
-
 import {
     LayoutDashboard,
     ShoppingCart,
@@ -6,7 +5,11 @@ import {
     Users,
     ChartNoAxesCombined,
     Settings,
+    ArrowLeftRight,
+    CalendarClock,
 } from 'lucide-react';
+
+import { NavLink, useLocation } from 'react-router-dom';
 
 import {
     Sidebar,
@@ -21,38 +24,51 @@ import {
     SidebarMenuItem,
     SidebarRail,
 } from '@/components/ui/sidebar';
-import logoMark from '@/assets/images/logo_secondary.svg';
 
+import logoMark from '@/assets/images/logo_secondary.svg';
 
 const mainMenu = [
     {
         title: 'Dashboard',
+        url: '/dashboard',
         icon: LayoutDashboard,
-        active: true,
+        enabled: true,
+    },
+    {
+        title: 'Shifts',
+        url: '/shifts',
+        icon: CalendarClock,
+        enabled: true,
     },
     {
         title: 'Transaksi',
+        url: '/transactions',
         icon: ShoppingCart,
-        active: false,
+        enabled: false,
     },
     {
         title: 'Produk',
+        url: '/products',
         icon: Package,
-        active: false,
+        enabled: false,
     },
     {
         title: 'Pelanggan',
+        url: '/customers',
         icon: Users,
-        active: false,
+        enabled: false,
     },
     {
         title: 'Laporan',
+        url: '/reports',
         icon: ChartNoAxesCombined,
-        active: false,
+        enabled: false,
     },
 ];
 
+
 export default function AppSidebar() {
+    const location = useLocation();
     return (
         <Sidebar collapsible="icon" side="left" variant="sidebar">
             <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-4">
@@ -77,24 +93,38 @@ export default function AppSidebar() {
                 </div>
             </SidebarHeader>
 
-            <SidebarContent >
+            <SidebarContent>
                 <SidebarGroup>
                     <SidebarGroupLabel>Menu Utama</SidebarGroupLabel>
 
                     <SidebarGroupContent>
                         <SidebarMenu>
+
                             {mainMenu.map((item) => (
-                                <SidebarMenuItem key={item.title}>
+                                <SidebarMenuItem key={item.url}>
                                     <SidebarMenuButton
-                                        isActive={item.active}
+                                        isActive={item.enabled && location.pathname === item.url}
+                                        render={
+                                            item.enabled ? (
+                                                <NavLink to={item.url} end>
+                                                    <item.icon className="size-4 shrink-0" />
+                                                    <span>{item.title}</span>
+                                                </NavLink>
+                                            ) : undefined
+                                        }
                                         tooltip={item.title}
-                                        disabled={!item.active}
+                                        disabled={!item.enabled}
                                     >
-                                        <item.icon className="size-4 shrink-0" />
-                                        <span>{item.title}</span>
+                                        {!item.enabled && (
+                                            <>
+                                                <item.icon className="size-4 shrink-0" />
+                                                <span>{item.title}</span>
+                                            </>
+                                        )}
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
+
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
@@ -109,7 +139,7 @@ export default function AppSidebar() {
                                     tooltip="Pengaturan"
                                     disabled
                                 >
-                                    <Settings />
+                                    <Settings className="size-4 shrink-0" />
                                     <span>Pengaturan</span>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
