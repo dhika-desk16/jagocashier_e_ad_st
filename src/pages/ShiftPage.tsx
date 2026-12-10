@@ -5,7 +5,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { useShift } from '@/features/shifts/useShift';
 import OpenShiftForm from '@/features/shifts/components/OpenShiftForm';
 import CloseShiftForm from '@/features/shifts/components/CloseShiftForm';
-import { decimalToNumber } from '@/features/shifts/shifts.utils';
+import { decimalToNumber } from '@/lib/decimal';
 import type { Shift } from '@/features/shifts/shifts.types';
 
 function formatCurrency(value: number): string {

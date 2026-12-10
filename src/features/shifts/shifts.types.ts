@@ -1,12 +1,9 @@
 
-export type DecimalValue =
-    | number
-    | string
-    | {
-        s: number;
-        e: number;
-        d: number[];
-    };
+import type { DecimalValue } from '@/types/decimal.types';
+
+
+export type { DecimalValue } from '@/types/decimal.types';
+
 
 export type ShiftStatus = 'OPEN' | 'CLOSED';
 
@@ -40,10 +37,6 @@ export interface ShiftApiResponse<T> {
     success: boolean;
     message: string;
     data: T;
-}
-export interface CloseShiftRequest {
-    closingCash: number;
-    expectedCash: number;
 }
 
 export type CurrentShiftResponse = Shift | null;
