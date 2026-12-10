@@ -16,4 +16,9 @@ contextBridge.exposeInMainWorld('desktop', {
         clearSession: () =>
             ipcRenderer.invoke('auth:clear-session'),
     },
+
+    printing: {
+        printReceipt: (html: string) =>
+            ipcRenderer.invoke('printing:receipt', html),
+    },
 });

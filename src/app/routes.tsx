@@ -3,11 +3,14 @@ import { HashRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
 import { useAuth } from '@/features/auth/useAuth';
 import { ShiftProvider } from '@/features/shifts/shifts.context';
+import { TransactionsProvider } from '@/features/transactions/transactions.context';
 
 import AppLayout from '@/layouts/AppLayout';
 import LoginPage from '@/pages/LoginPage';
 import DashboardPage from '@/pages/DashboardPage';
 import ShiftPage from '@/pages/ShiftPage';
+import TransactionsPage from '@/pages/TransactionsPage';
+import TransactionHistoryPage from '@/pages/TransactionHistoryPage';
 
 function RequireAuth() {
     const { isAuthenticated } = useAuth();
@@ -32,9 +35,11 @@ function GuestOnly() {
 function ProtectedLayout() {
     return (
         <ShiftProvider>
-            <AppLayout>
-                <Outlet />
-            </AppLayout>
+            <TransactionsProvider>
+                <AppLayout>
+                    <Outlet />
+                </AppLayout>
+            </TransactionsProvider>
         </ShiftProvider>
     );
 }
@@ -53,6 +58,11 @@ export default function AppRoutes() {
                     <Route element={<ProtectedLayout />}>
                         <Route path="/dashboard" element={<DashboardPage />} />
                         <Route path="/shifts" element={<ShiftPage />} />
+                        <Route path="/transactions" element={<TransactionsPage />} />
+                        <Route
+                            path="/transactions/history"
+                            element={<TransactionHistoryPage />}
+                        />
                     </Route>
                 </Route>
 

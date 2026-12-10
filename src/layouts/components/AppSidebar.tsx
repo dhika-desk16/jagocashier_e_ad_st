@@ -5,8 +5,8 @@ import {
     Users,
     ChartNoAxesCombined,
     Settings,
-    ArrowLeftRight,
     CalendarClock,
+    History,
 } from 'lucide-react';
 
 import { NavLink, useLocation } from 'react-router-dom';
@@ -44,7 +44,13 @@ const mainMenu = [
         title: 'Transaksi',
         url: '/transactions',
         icon: ShoppingCart,
-        enabled: false,
+        enabled: true,
+    },
+    {
+        title: 'Riwayat Transaksi',
+        url: '/transactions/history',
+        icon: History,
+        enabled: true,
     },
     {
         title: 'Produk',

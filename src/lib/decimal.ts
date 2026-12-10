@@ -1,15 +1,16 @@
 
-import type { DecimalValue } from './shifts.types';
+import type { DecimalValue } from '@/types/decimal.types';
 
 
 export function decimalToNumber(value: DecimalValue | null): number {
-    if (value === null) {
-        return 0;
-    }
+
+    if (value === null) return 0;
+
 
     if (typeof value === 'number') {
-        return value;
+        return Number.isFinite(value) ? value : 0;
     }
+
 
     if (typeof value === 'string') {
         const parsed = Number(value);
@@ -19,7 +20,17 @@ export function decimalToNumber(value: DecimalValue | null): number {
 
     const { s, e, d } = value;
 
+
     if (d.length === 0 || d.every((digit) => digit === 0)) {
+        return 0;
+    }
+
+
+    if (
+        !Number.isInteger(s) ||
+        !Number.isInteger(e) ||
+        d.some((digit) => !Number.isInteger(digit) || digit < 0)
+    ) {
         return 0;
     }
 
@@ -28,7 +39,9 @@ export function decimalToNumber(value: DecimalValue | null): number {
         String(d[0]) +
         d.slice(1).map((digit) => String(digit).padStart(7, '0')).join('');
 
+
     const decimalPosition = e + 1;
+
 
     let result: string;
 
@@ -43,7 +56,10 @@ export function decimalToNumber(value: DecimalValue | null): number {
             digits.slice(decimalPosition);
     }
 
-    return Number(result) * s;
+
+    const parsed = Number(result) * s;
+
+    return Number.isFinite(parsed) ? parsed : 0;
 }
 
 
